@@ -30,6 +30,7 @@ def render(plan, config, hostname, bridge):
                     management=config['management_address'], site=site)
     files = {'site.json': json.dumps(settings, indent=2),
              'staff-check.py': (Path(__file__).resolve().parents[1]/'portable/headquarters/staff-check.py').read_text()}
+    files['field-check.py'] = (Path(__file__).resolve().parents[1]/'portable/headquarters/field-check.py').read_text()
     files['apply-role.sh'] = (Path(__file__).resolve().parents[1]/'portable/headquarters/apply-role.sh').read_text()
     files['unbound.conf'] = f'''server:
     interface: {dns}
