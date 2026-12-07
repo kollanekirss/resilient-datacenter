@@ -85,9 +85,14 @@ def menu(folder,plan,*,input_fn=input,output_fn=print,api_factory=Client):
             if pending:output_fn('Pending/uncertain allocations: '+', '.join(pending)+'. Inspect tasks; missing uncertain shells are never automatically recreated.')
     try:
         while True:
-            choice=input_fn('Choose preview, settings, check (read only), allocate (stopped shells), opnsense (guided installation), or exit [exit]: ').strip().lower() or 'exit'
+            choice=input_fn('Choose preview, settings, check (read only), allocate (stopped shells), opnsense (guided installation), headquarters (local LAN kit), or exit [exit]: ').strip().lower() or 'exit'
             if choice in ('exit','q',':cancel'):
                 output_fn('Progress retained. No services installer was started.');return outcome
+            if choice=='headquarters':
+                from connectivity_hq import menu as hq_menu
+                try:hq_menu(folder,plan,input_fn,output_fn)
+                except (ValueError,OSError) as error:output_fn('HQ preparation needs attention: '+str(error))
+                continue
             if choice=='opnsense':
                 from connectivity_edge_ui import menu as edge_menu
                 try:edge_menu(folder,plan,input_fn=input_fn,output_fn=output_fn,api_factory=api_factory)

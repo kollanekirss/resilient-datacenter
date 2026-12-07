@@ -18,7 +18,7 @@ def load(path):
 def save(folder,data,*,expected=None):
     folder=Path(folder).absolute();data=validate(data)
     folder=directory(folder)
-    require(set(p.name for p in folder.iterdir()) <= {NAME,'.lock','provisioning'},
+    require(set(p.name for p in folder.iterdir()) <= {NAME,'.lock','provisioning','headquarters'},
             'Choose a dedicated connectivity workspace; unrelated files will not be adopted.')
     with lock(folder):
         if (folder/'provisioning').exists() or (folder/'provisioning').is_symlink():
