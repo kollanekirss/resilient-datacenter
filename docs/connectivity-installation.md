@@ -139,3 +139,9 @@ Next: Linux guest installation and safe OPNsense/bootstrap network configuration
 ## Local headquarters
 
 After the host check, choose **headquarters** to prepare a site-specific kit for the naming/time and test-target guests. Use a hostname covered by the institution's prepared public certificate and a dedicated staff bridge. The kit includes console installation and OPNsense rules, static addressing, Unbound, chrony, an HTTPS test page, and a guest-side installer for each role. Follow the generated START-HERE.md. Keep the private key only on the test guest. On the staff LAN run the included staff-check.py with the WAN physically unplugged, then repeat after restarting the local services. A passing result requires fresh DNS, validated HTTPS with a matching challenge, local NTP and an unreachable Proxmox management port. Record the simultaneous successful management-side check separately.
+
+## Field access rehearsal
+
+The field-access acceptance job connects a pre-enrolled Linux Tailscale client to the HQ HTTPS challenge endpoint through the institution's Headscale-managed network. An institutional gateway forwards only the test TCP listener to the separate service namespace. The service uses the same nginx configuration as the headquarters wizard. During the cut, participants can reach the lab's domestic resolver, controllers and authenticated private DERPs. The outside control stays up and direct peer traffic is blocked. The job replaces the field network namespace, starts Tailscale with its saved state, checks the node key/address, then requires a fresh authenticated TLS response by hostname and the expected relay. It reports the measured reconnection time.
+
+This job uses CI certificates, a Linux gateway and a synthetic regional boundary. Deployment acceptance requires the institution's prepared public chain, a configured OPNsense gateway, a real enrolled device reboot and independently verified domestic carrier paths.
