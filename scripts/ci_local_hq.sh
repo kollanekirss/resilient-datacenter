@@ -64,8 +64,10 @@ echo 'nameserver 10.76.11.10' > /etc/netns/rdc-staff/resolv.conf
 sed -i "s|/etc/rdc-hq/|$tmp/|g" "$tmp/nginx.conf"
 echo "events {} http { include $tmp/nginx.conf; }" > "$tmp/nginx-main.conf"
 ip netns exec rdc-admin python3 -m http.server 8006 --bind 192.168.50.2 >"$tmp/admin.log" 2>&1 &
-ip netns exec rdc-services unbound -d -c "$tmp/unbound.conf" &
-ip netns exec rdc-services chronyd -x -d -f "$tmp/chrony.conf" &
+install -m 644 "$tmp/unbound.conf" /etc/unbound/rdc-hq-ci.conf
+install -m 644 "$tmp/chrony.conf" /etc/chrony/rdc-hq-ci.conf
+ip netns exec rdc-services unbound -d -c /etc/unbound/rdc-hq-ci.conf &
+ip netns exec rdc-services chronyd -x -d -f /etc/chrony/rdc-hq-ci.conf &
 ip netns exec rdc-services nginx -c "$tmp/nginx-main.conf" -g 'daemon off;' &
 for i in {1..15}; do
   if ip netns exec rdc-admin curl -fsS http://192.168.50.2:8006/ >/dev/null &&

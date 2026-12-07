@@ -17,7 +17,10 @@ if [ "$role" = naming-time ]; then
     command -v unbound-checkconf >/dev/null
     command -v chronyd >/dev/null
     unbound-checkconf "$PWD/unbound.conf"
-    chronyd -p -f "$PWD/chrony.conf" >/dev/null
+    candidate=$(mktemp /etc/chrony/rdc-check.XXXXXX.conf)
+    install -m 644 chrony.conf "$candidate"
+    chronyd -p -f "$candidate" >/dev/null
+    rm -f "$candidate"
     cp -p /etc/unbound/unbound.conf "$backup/unbound.conf"
     cp -p /etc/chrony/chrony.conf "$backup/chrony.conf"
     install -m 644 unbound.conf /etc/unbound/unbound.conf
